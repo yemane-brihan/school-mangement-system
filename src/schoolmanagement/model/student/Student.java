@@ -1,25 +1,33 @@
 package schoolmanagement.model.student;
-
+import java.util.ArrayList;
+import schoolmanagement.model.enrolment.Enrolement;
 import schoolmanagement.model.person.Person;
 
-public class Student  {
- private Person person;
- private  int studentId;
- private double grade;
+public class Student {
+    private Person person;
+    private int studentId;
+    private ArrayList<Enrolement> enrolements = new ArrayList<>();
 
- public Student(Person person,int studentId,double grade){
-    this.person = person;
-    this.grade =grade;
-    this.studentId =studentId;
- }
-
- public Person getPerson(){
-return  person;
-
- }
-
-    @Override
-    public String toString() {
-        return  person+ "cgpa" + grade + " Studnet id " + studentId;
+    public Student(Person person, int studentId) {
+        this.person = person;
+        this.studentId = studentId;
     }
+
+    public Person getPerson() {
+        return person;
+
+    }
+
+    public void addToEnrolments(Enrolement enrolement){
+        enrolements.add(enrolement);
+    }
+
+    public void calculateGrade(){
+      
+    }
+
+  @Override
+  public String toString(){
+  return person + " Studnet id " + studentId;
+  }
 }

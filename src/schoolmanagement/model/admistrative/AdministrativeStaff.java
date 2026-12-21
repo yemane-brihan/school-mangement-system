@@ -1,7 +1,5 @@
 package schoolmanagement.model.admistrative;
-
 import java.math.BigDecimal;
-
 import schoolmanagement.model.employee.Employee;
 import schoolmanagement.model.employee.EmployementStatus;
 import schoolmanagement.model.employee.EmploymentType;
