@@ -26,6 +26,10 @@ public class Student {
       
     }
 
+    public  ArrayList<Enrolement> getEnrolements(){
+        return  enrolements;
+    }
+
   @Override
   public String toString(){
   return person + " Studnet id " + studentId;

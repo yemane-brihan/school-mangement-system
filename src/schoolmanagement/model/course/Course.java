@@ -9,14 +9,22 @@ public class Course {
     private Teacher teacher;
     private ArrayList<Enrolement> enrolements = new ArrayList<>();
 
-    public Course(int courseId, String title, Teacher teacher) {
+    public Course(int courseId, String title) {
         setCourseId(courseId);
         setTeacher(teacher);
         setTitle(title);
     }
-
+public void addToEnrolments(Enrolement enrolement){
+    enrolements.add(enrolement);
+}
     public String getTitel() {
         return title;
+    }
+
+    public void displayEnrolements(){
+        for(Enrolement enrolement:enrolements){
+            System.out.println(enrolement.toString());
+        }
     }
 
     public Teacher getTeacher() {
@@ -37,6 +45,16 @@ public class Course {
     }
 
     public void setCourseId(int courseId) {
+        
         this.courseId = courseId;
+    }
+
+    public ArrayList<Enrolement> getEnrolemntes(){
+        return  enrolements;
+    }
+
+    @Override
+    public  String toString(){
+        return teacher+ "courseId:" + courseId + "Title" +title;
     }
 }
