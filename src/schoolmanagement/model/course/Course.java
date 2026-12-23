@@ -11,12 +11,11 @@ public class Course {
     private Teacher teacher;
     private ArrayList<Enrolement> enrolements = new ArrayList<>();
 
-    public Course(int courseId, String title, Teacher teacher) {
+    public Course(int courseId, String title) {
         setCourseId(courseId);
         setTeacher(teacher);
         setTitle(title);
-       
-        teacher.addToCourse(this);
+
     }
 
     public void addToEnrolments(Enrolement enrolement) {
@@ -42,7 +41,15 @@ public class Course {
     }
 
     public void setTeacher(Teacher teacher) {
+        if (teacher == null) {
+            throw new IllegalArgumentException("Teacher must not be null");
+        }
+
+        if (this.teacher != null && this.teacher != teacher) {
+            this.teacher.removeFromeCourse(this);
+        }
         this.teacher = teacher;
+        teacher.addToCourse(this);
 
     }
 

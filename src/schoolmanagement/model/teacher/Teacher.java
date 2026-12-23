@@ -23,6 +23,10 @@ public class Teacher extends Employee {
         courses.add(course);
     }
 
+    public void removeFromeCourse(Course course){
+        courses.remove(course);
+    }
+
     public ArrayList<Course> getCourese() {
         return courses;
     }
