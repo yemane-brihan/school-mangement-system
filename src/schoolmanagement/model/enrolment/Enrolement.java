@@ -23,6 +23,8 @@ public class Enrolement {
     this.grade = grade;
   }
 
+
+
   public Student getStudent() {
     return student;
   }
@@ -35,8 +37,10 @@ public class Enrolement {
     return semister;
   }
 
-  public String getGrade() {
-    return grade == null ? "Not graded" : String.valueOf(grade);
+  public Double getGrade() {
+   if(grade ==null) return  null;
+  return grade;
+
   }
 
 }

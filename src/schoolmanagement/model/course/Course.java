@@ -1,28 +1,33 @@
 package schoolmanagement.model.course;
+
 import java.util.ArrayList;
 import schoolmanagement.model.enrolment.Enrolement;
 import schoolmanagement.model.teacher.Teacher;
 
 public class Course {
+
     private int courseId;
     private String title;
     private Teacher teacher;
     private ArrayList<Enrolement> enrolements = new ArrayList<>();
 
-    public Course(int courseId, String title) {
+    public Course(int courseId, String title, Teacher teacher) {
         setCourseId(courseId);
         setTeacher(teacher);
         setTitle(title);
+        teacher.addToEnrolments(this);
     }
-public void addToEnrolments(Enrolement enrolement){
-    enrolements.add(enrolement);
-}
+
+    public void addToEnrolments(Enrolement enrolement) {
+        enrolements.add(enrolement);
+    }
+
     public String getTitel() {
         return title;
     }
 
-    public void displayEnrolements(){
-        for(Enrolement enrolement:enrolements){
+    public void displayEnrolements() {
+        for (Enrolement enrolement : enrolements) {
             System.out.println(enrolement.toString());
         }
     }
@@ -45,16 +50,16 @@ public void addToEnrolments(Enrolement enrolement){
     }
 
     public void setCourseId(int courseId) {
-        
+
         this.courseId = courseId;
     }
 
-    public ArrayList<Enrolement> getEnrolemntes(){
-        return  enrolements;
+    public ArrayList<Enrolement> getEnrolemntes() {
+        return enrolements;
     }
 
     @Override
-    public  String toString(){
-        return teacher+ "courseId:" + courseId + "Title" +title;
+    public String toString() {
+        return teacher + "courseId:" + courseId + "Title" + title;
     }
 }

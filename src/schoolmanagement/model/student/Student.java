@@ -1,10 +1,12 @@
 package schoolmanagement.model.student;
+
 import java.util.ArrayList;
 import schoolmanagement.model.enrolment.Enrolement;
 import schoolmanagement.model.person.Person;
 
 public class Student {
     private Person person;
+    private Double calculateGrade;
     private int studentId;
     private ArrayList<Enrolement> enrolements = new ArrayList<>();
 
@@ -18,20 +20,34 @@ public class Student {
 
     }
 
-    public void addToEnrolments(Enrolement enrolement){
+    public void addToEnrolments(Enrolement enrolement) {
         enrolements.add(enrolement);
     }
 
-    public void calculateGrade(){
-      
+    public void calculateGrade() {
+        int count = 0;
+        for (Enrolement e : enrolements) {
+
+            if (e.getGrade() == null) {
+                System.out.println(e.getCourse().getTitel() + "Is not graded");
+
+            }
+
+            else {
+                count++;
+                calculateGrade += e.getGrade();
+            }
+        }
+        calculateGrade = calculateGrade / count;
+
     }
 
-    public  ArrayList<Enrolement> getEnrolements(){
-        return  enrolements;
+    public ArrayList<Enrolement> getEnrolements() {
+        return enrolements;
     }
 
-  @Override
-  public String toString(){
-  return person + " Studnet id " + studentId;
-  }
+    @Override
+    public String toString() {
+        return person + " Studnet id " + studentId;
+    }
 }
