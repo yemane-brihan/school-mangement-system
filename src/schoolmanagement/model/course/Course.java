@@ -15,7 +15,8 @@ public class Course {
         setCourseId(courseId);
         setTeacher(teacher);
         setTitle(title);
-        teacher.addToEnrolments(this);
+       
+        teacher.addToCourse(this);
     }
 
     public void addToEnrolments(Enrolement enrolement) {

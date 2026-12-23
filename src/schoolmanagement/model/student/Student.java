@@ -6,7 +6,7 @@ import schoolmanagement.model.person.Person;
 
 public class Student {
     private Person person;
-    private Double calculateGrade;
+
     private int studentId;
     private ArrayList<Enrolement> enrolements = new ArrayList<>();
 
@@ -24,8 +24,9 @@ public class Student {
         enrolements.add(enrolement);
     }
 
-    public void calculateGrade() {
+    public Double calculateGrade() {
         int count = 0;
+        Double calculateGrade = 0.0;
         for (Enrolement e : enrolements) {
 
             if (e.getGrade() == null) {
@@ -38,9 +39,11 @@ public class Student {
                 calculateGrade += e.getGrade();
             }
         }
-        calculateGrade = calculateGrade / count;
+        return calculateGrade = calculateGrade / count;
 
     }
+
+    
 
     public ArrayList<Enrolement> getEnrolements() {
         return enrolements;

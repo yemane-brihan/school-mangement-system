@@ -16,7 +16,8 @@ public class Main {
       Teacher teacher = new Teacher(personTeacher, null, null, null, null);
 
       Course course = new Course(12, "JAva", teacher);
-      Enrolement enrolement = new Enrolement(student, course);
+      Enrolement enrolement = new Enrolement(null, course);
+      enrolement.setGrade(57.0);
 
       System.out.println(enrolement.toString());
       course.displayEnrolements();
@@ -24,7 +25,20 @@ public class Main {
       System.out.println(enrolement.getStudent());
       System.out.println(enrolement.getCourse());
       Course java01 = new Course(0, "Java01", teacher);
+      Enrolement enrolement2 = new Enrolement(student, java01);
+      System.out.println("++++++++++++++++++");
+      try {
+         enrolement2.setGrade(781.0);
+         System.out.println("Accepted" + enrolement2.getGrade());
+         enrolement2.setGrade(null);
+         System.out.println("never printed");
+      } catch (IllegalArgumentException e) {
+         System.out.println(e.getMessage());
+      }
+      System.out.println(enrolement2.getGrade());
 
+      System.out.println("==================");
+      System.out.println(student.calculateGrade());
 
       System.out.println(course.getTeacher().getPerson().getName());
       for (Enrolement e : student.getEnrolements()) {

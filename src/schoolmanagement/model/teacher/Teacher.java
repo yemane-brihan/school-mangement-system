@@ -19,7 +19,7 @@ public class Teacher extends Employee {
         this.qualification = qualification;
     }
 
-    public void addToEnrolments(Course course){
+    public void addToCourse(Course course) {
         courses.add(course);
     }
 

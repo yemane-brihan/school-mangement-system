@@ -12,18 +12,16 @@ public class Enrolement {
 
   public Enrolement(Student student, Course course) {
     this.student = student;
-    //this.semister = semister; //add later
+    // this.semister = semister; //add later
     this.course = course;
     grade = null;// Starts ungraded until setGrade() is called
-    student.addToEnrolments(this);
-    course.addToEnrolments(this);
+    if (student != null && course != null) {
+      student.addToEnrolments(this);
+      course.addToEnrolments(this);
+
+    }
+
   }
-
-  public void setGrade(double grade) {
-    this.grade = grade;
-  }
-
-
 
   public Student getStudent() {
     return student;
@@ -37,9 +35,23 @@ public class Enrolement {
     return semister;
   }
 
+  public void setGrade(Double grade) {
+    if(student!=null&&course!=null){
+ if (grade == null || grade < 0.0 || grade > 100.0) {
+      throw new IllegalArgumentException("Grade should be between the range" + grade);
+    }
+    this.grade = grade;
+  }
+  else{
+    System.out.println("First register to set grade");
+  }
+    }
+   
+
   public Double getGrade() {
-   if(grade ==null) return  null;
-  return grade;
+    if (grade == null)
+      return null;
+    return grade;
 
   }
 
