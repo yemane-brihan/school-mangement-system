@@ -1,5 +1,6 @@
 package schoolmanagement.model.enrolment;
 
+import java.util.Objects;
 import schoolmanagement.model.course.Course;
 import schoolmanagement.model.semister.Semister;
 import schoolmanagement.model.student.Student;
@@ -19,9 +20,26 @@ public class Enrolement {
     }
     this.student = student;
     this.course = course;
+    student.addToEnrolments(this);
+    course.addToEnrolments(this);
     // this.semister = semister; //add later
     grade = null;// Starts ungraded until setGrade() is called
 
+  }
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o)
+      return true;
+    if (!(o instanceof Enrolement other))
+      return false;
+    return Objects.equals(student, other.student)
+        && Objects.equals(course, other.course);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash(student, course);
   }
 
   public Student getStudent() {

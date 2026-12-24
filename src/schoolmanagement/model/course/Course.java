@@ -13,7 +13,6 @@ public class Course {
 
     public Course(int courseId, String title) {
         setCourseId(courseId);
-        setTeacher(teacher);
         setTitle(title);
 
     }

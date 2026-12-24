@@ -14,7 +14,7 @@ public class Main {
       try{
          Enrolement enrolement = new Enrolement(null, null);
       }
-      catch(NullPointerException |IllegalArgumentException ex){
+      catch(IllegalArgumentException ex){
         System.out.println("Coun not create enrolmnt: " + ex.getMessage());
       }
 

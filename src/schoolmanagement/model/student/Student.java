@@ -43,8 +43,6 @@ public class Student {
 
     }
 
-    
-
     public ArrayList<Enrolement> getEnrolements() {
         return enrolements;
     }

@@ -23,7 +23,7 @@ public class Teacher extends Employee {
         courses.add(course);
     }
 
-    public void removeFromeCourse(Course course){
+    public void removeFromeCourse(Course course) {
         courses.remove(course);
     }
 
