@@ -1,6 +1,8 @@
 package schoolmanagement.model.course;
 
 import java.util.ArrayList;
+
+import schoolmanagement.model.employee.EmployementStatus;
 import schoolmanagement.model.enrolment.Enrolement;
 import schoolmanagement.model.teacher.Teacher;
 
@@ -12,6 +14,10 @@ public class Course {
     private ArrayList<Enrolement> enrolements = new ArrayList<>();
 
     public Course(int courseId, String title) {
+        if (title == null) {
+            throw new IllegalArgumentException("Title must not be null");
+        }
+
         setCourseId(courseId);
         setTitle(title);
 
@@ -40,13 +46,18 @@ public class Course {
     }
 
     public void setTeacher(Teacher teacher) {
-        if (teacher == null) {
+         if (teacher == null) {
             throw new IllegalArgumentException("Teacher must not be null");
         }
 
         if (this.teacher != null && this.teacher != teacher) {
             this.teacher.removeFromeCourse(this);
         }
+        if(teacher.getEmployementStatus() == EmployementStatus.TERMINATED){
+            return ;
+
+        }
+       
         this.teacher = teacher;
         teacher.addToCourse(this);
 

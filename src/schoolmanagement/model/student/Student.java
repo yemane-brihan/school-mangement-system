@@ -1,6 +1,8 @@
 package schoolmanagement.model.student;
 
 import java.util.ArrayList;
+
+import schoolmanagement.model.course.Course;
 import schoolmanagement.model.enrolment.Enrolement;
 import schoolmanagement.model.person.Person;
 
@@ -24,13 +26,22 @@ public class Student {
         enrolements.add(enrolement);
     }
 
+    public boolean isEnrolledIn(Course course){
+        for(Enrolement e:enrolements){
+            if(e.getCourse().getCourseId()==course.getCourseId()){
+                return  true;
+            }
+        }
+        return  false;
+    }
+
     public Double calculateGrade() {
         int count = 0;
         Double calculateGrade = 0.0;
         for (Enrolement e : enrolements) {
 
             if (e.getGrade() == null) {
-                System.out.println(e.getCourse().getTitel() + "Is not graded");
+             return  null;
 
             }
 
